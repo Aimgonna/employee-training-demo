@@ -2,7 +2,38 @@
 
 A runnable demo by [aimgonna](https://aimgonna.com): turn existing documents into a training draft, manage courses, try employee lessons and quizzes, and review team progress.
 
-[Try the hosted demo](https://aimgonna.com/outsourcing/onboarding/try) · [Get the DIY prompt](https://aimgonna.com/outsourcing/onboarding#guide) · [한국어 안내](README.ko.md)
+[Try the hosted demo](https://aimgonna.com/outsourcing/onboarding/try) · [Run locally](#run-locally) · [Get the DIY prompt](https://aimgonna.com/outsourcing/onboarding#guide)
+
+[![The guided walkthrough: review a training draft alongside its source documents, with step-by-step instructions on the left.](docs/images/walkthrough.jpg)](https://aimgonna.com/outsourcing/onboarding/try)
+
+*An interactive workspace with a guided tour and desktop / phone previews. No signup or API keys required.*
+
+## One connected workflow
+
+```mermaid
+flowchart LR
+  A["Create training<br/>Sources, goals, outline, review"] --> B["Manage courses<br/>Edit and publish"]
+  B --> C["Employee learning<br/>Lessons and quizzes"]
+  C --> D["Team progress<br/>Completion and scores"]
+```
+
+Start with sample documents and save a reviewed draft into the course library. Publish it, try the employee experience, and see your learning activity reflected in **Team readiness**.
+
+The walkthrough lets you jump to any screen. **Reset sample** restores the fictional starting data. Training drafts use prepared rules; **there is no live AI generation**.
+
+## Inside the demo
+
+Screenshots show fictional sample data. Select an image to view it at full size.
+
+| Course management | Employee learning |
+| --- | --- |
+| [![Course library with published courses, drafts, and edit and preview actions.](docs/images/courses.jpg)](docs/images/courses.jpg) | [![An employee lesson with a course outline, progress indicator, and completion action.](docs/images/learning.jpg)](docs/images/learning.jpg) |
+| Organize courses, edit content, and publish when ready. | Read focused lessons and pick up where you left off. |
+
+| Quiz feedback | Team readiness |
+| --- | --- |
+| [![A scenario quiz showing the selected correct answer and an explanation.](docs/images/quiz.jpg)](docs/images/quiz.jpg) | [![The manager dashboard with completion and quiz score summaries and readiness filters.](docs/images/team-readiness.jpg)](docs/images/team-readiness.jpg) |
+| Practice a real situation and understand each answer. | Review completion and scores to find who needs support. |
 
 ## Run locally
 
@@ -22,15 +53,6 @@ Open [localhost:3000](http://localhost:3000).
 - `/preview#/courses`, `/preview#/learn`, `/preview#/team` — direct links to course management, employee learning, and team progress.
 
 If port 3000 is in use: `npm run dev -- --port 3102`.
-
-## What you can try
-
-1. Select sample documents, set learning goals, arrange the outline, and review the training draft.
-2. Save the draft into the course library, edit its lessons and quizzes, and publish it.
-3. Open **My training** to read lessons, answer quizzes, and see a completion result.
-4. Open **Team readiness** to filter sample employees and see progress from your own learning session.
-
-The walkthrough lets you jump to any screen. **Reset sample** restores the fictional starting data.
 
 ## How the demo works
 
