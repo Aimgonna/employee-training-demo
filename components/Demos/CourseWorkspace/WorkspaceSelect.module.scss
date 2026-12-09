@@ -1,0 +1,82 @@
+.select {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  &:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+  &[aria-expanded="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+.value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 160ms ease;
+  [aria-expanded="true"] & { transform: rotate(180deg); color: var(--accent); }
+}
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+  .trigger { border-radius: var(--radius-sm); min-height: 44px; }
+}
+.label { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgba(18, 47, 39, 0.14), 0 2px 6px rgba(18, 47, 39, 0.05);
+}
+.menuLabel {
+  padding: 7px 10px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  &[data-active="true"] { background: var(--paper-2); }
+  &[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+  &[aria-selected="true"][data-active="true"] { background: var(--accent-soft); }
+}
+.check { display: grid; place-items: center; flex: 0 0 16px; width: 16px; height: 16px; color: var(--accent); }

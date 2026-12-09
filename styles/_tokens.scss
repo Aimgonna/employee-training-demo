@@ -1,0 +1,41 @@
+// Design tokens — components must use these, not raw values.
+$color-base:    #0a0a0b;   // near-black background
+$color-surface: #141416;   // raised surface (cards)
+$color-line:    #26262b;   // grid / borders
+$color-text:    #f4f4f0;   // off-white
+$color-muted:   #9a9aa2;   // secondary text
+$color-accent:  #d3ff9c;   // acid lime — brand primary accent (single accent — swap here)
+$color-error-on-dark: #ffb3bd; // readable form errors on dark surfaces
+$color-error:   #a4243b;   // form validation/failure text (legible on the lime block)
+$scrollbar-track: $color-base;
+$scrollbar-thumb: #62626c;
+$scrollbar-thumb-hover: #92929c;
+$scrollbar-thumb-active: $color-accent;
+
+$font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+$font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+
+// fluid type scale
+$fs-hero:  clamp(2.75rem, 9vw, 7rem);
+$fs-h2:    clamp(1.75rem, 4vw, 3rem);
+$fs-h3:    clamp(1.25rem, 2vw, 1.6rem);
+$fs-body:  clamp(1rem, 1.2vw, 1.125rem);
+$fs-small: 0.875rem;
+
+// spacing scale
+$space-1: 0.5rem;
+$space-2: 1rem;
+$space-3: 1.5rem;
+$space-4: 2rem;
+$space-6: 3rem;
+$space-8: 5rem;
+$space-12: 8rem;
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$shadow-card: 0 8px 40px rgba(0, 0, 0, 0.45);
+
+$bp-tablet: 768px;
+$bp-desktop: 1100px;
+$maxw: 1200px;

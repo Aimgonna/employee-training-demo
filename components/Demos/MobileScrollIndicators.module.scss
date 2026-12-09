@@ -1,0 +1,27 @@
+// Enabled only inside the narrow demo viewport; the site's shared style remains the default.
+@media (max-width: 640px) and (forced-colors: none) {
+  .enabled,
+  .enabled * {
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+    &::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  }
+}
+
+.indicator {
+  position: fixed;
+  z-index: 1000;
+  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+
+  @media (max-width: 640px) and (forced-colors: none) {
+    display: block;
+  }
+}

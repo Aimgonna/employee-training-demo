@@ -1,0 +1,60 @@
+@use "./tokens" as *;
+
+:root {
+  --scrollbar-track: #{$scrollbar-track};
+  --scrollbar-thumb: #{$scrollbar-thumb};
+  --scrollbar-thumb-hover: #{$scrollbar-thumb-hover};
+  --scrollbar-thumb-active: #{$scrollbar-thumb-active};
+}
+
+// One treatment for document, textarea, sidebar and horizontal list scrolling.
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+// WebKit styling also provides thumb-only hover and pressed states in Chromium.
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 36px;
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 999px;
+    &:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+    &:active {
+      background: var(--scrollbar-thumb-active);
+    }
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: Canvas;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    border-color: Canvas;
+  }
+}

@@ -1,0 +1,91 @@
+.mobile { display: none; }
+@container training-content (max-width: 640px) {
+  .mobile { display: block; margin-bottom: 14px; }
+}
+.toolbar { display: flex; gap: 8px; align-items: center; }
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  > svg { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+  input[type="search"] {
+    width: 100%; min-height: 44px; min-width: 0;
+    padding: 10px 10px 10px 36px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+}
+.filterButton {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: 10px;
+  background: var(--card); color: var(--ink);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  &:hover, &[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+}
+.badge {
+  display: grid; place-items: center;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 50%; background: var(--accent); color: white;
+  font-size: 10px; line-height: 1;
+}
+.summary {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 36px; margin-top: 4px;
+  font-size: 11px; color: var(--muted);
+  strong { flex-shrink: 0; color: var(--ink-2); font-weight: 500; }
+  > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button { min-height: 36px; padding: 0 2px; border: 0; background: none; color: var(--accent); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%; max-width: none;
+  max-height: min(90dvh, 760px);
+  margin: 0; padding: 0;
+  overflow: hidden;
+  border: 0; border-radius: 22px 22px 0 0;
+  background: var(--card); color: var(--ink);
+  box-shadow: 0 -12px 48px rgba(18, 47, 39, 0.15);
+  &::backdrop { background: rgba(18, 38, 32, 0.38); }
+  &[open] { animation: sheet-enter 180ms ease-out; }
+}
+.panel { display: flex; flex-direction: column; max-height: inherit; margin: 0; }
+.header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-shrink: 0; padding: 16px 16px 12px 20px;
+  border-bottom: 1px solid var(--line);
+  h2 { font-size: 20px; letter-spacing: -0.02em; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink-2); cursor: pointer; }
+}
+.body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }
+.group {
+  min-width: 0; margin: 0; padding: 0; border: 0;
+  & + & { margin-top: 24px; }
+  legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 600; }
+}
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sortOptions { display: grid; gap: 8px; }
+.choice {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 0; min-height: 44px; padding: 10px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--card); font-size: 12px; line-height: 1.4; cursor: pointer;
+  input[type="radio"] { width: 16px; height: 16px; margin: 0; flex: 0 0 16px; accent-color: var(--accent); }
+  span { flex: 1; min-width: 0; }
+  small { color: var(--muted); font-size: 11px; }
+  &:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  &:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input:focus-visible { outline: none; }
+}
+.footer {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  padding: 16px 20px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); background: var(--card);
+  button { min-height: 46px; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+}
+.reset { border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); }
+.apply { flex: 1; border: 1px solid var(--accent); background: var(--accent); color: white; }
+@keyframes sheet-enter { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

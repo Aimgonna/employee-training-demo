@@ -1,0 +1,22 @@
+// Training Studio is a document workspace with its own visual system.
+// Do not inherit the marketing site's brand tokens here.
+$color-base: #ffffff;
+$color-surface: #f4f7f6;
+$color-line: #d9e3df;
+$color-text: #243d36;
+$color-muted: #5b6e67;
+$color-accent: #146653;
+$color-accent-hover: #0e5142;
+$color-accent-soft: #e9f4ef;
+$color-warning: #865213;
+$color-warning-soft: #fff5e3;
+$color-warning-line: #e5c38a;
+$color-danger: #ad3047;
+$color-scrollbar: #a1b4ac;
+$color-scrollbar-hover: #69897c;
+$color-scrollbar-active: #146653;
+$font-sans: var(--font-training), "Aptos", sans-serif;
+$font-mono: "SFMono-Regular", Consolas, monospace;
+$radius-sm: 8px;
+$radius-md: 12px;
+$shadow-document: 0 3px 16px rgba(36, 61, 54, 0.045);
